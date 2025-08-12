@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CNN Internacional – Edição Especial</title>
+<style>
+/* Reset */
+*, *::before, *::after {
+box-sizing: border-box;
+}
+body {
+margin: 0;
+font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+background: #f3f3f3;
+color: #222;
+line-height: 1.6;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+a {
+color: #cc0000;
+text-decoration: none;
+transition: color 0.3s ease;
+}
+a:hover, a:focus {
+color: #990000;
+outline: none;
+text-decoration: underline;
+}
+img {
+max-width: 100%;
+border-radius: 6px;
+user-select: none;
+pointer-events: none;
+display: block;
+}
+/* Scrollbar suave */
+html {
+scroll-behavior: smooth;
+}
+
+/* Cabeçalho */
+header {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 70px;
+background-color: #cc0000;
+display: flex;
+align-items: center;
+padding: 0 25px;
+box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+z-index: 10000;
+user-select: none;
+}
+header .logo {
+font-family: "Impact", "Arial Black", sans-serif;
+font-size: 2.2rem;
+font-weight: 900;
+color: white;
+letter-spacing: 3px;
+margin-right: 50px;
+}
+nav {
+flex: 1;
+display: flex;
+gap: 30px;
+font-weight: 600;
+font-size: 1rem;
+text-transform: uppercase;
+}
+nav a {
+color: white;
+padding: 8px 10px;
+border-radius: 4px;
+user-select: none;
+}
+nav a:hover, nav a:focus {
+background-color: #990000;
+}
+/* Busca no header */
+.search-container {
+position: relative;
+width: 220px;
+}
+.search-container input[type="search"] {
+width: 100%;
+padding: 8px 35px 8px 12px;
+border-radius: 20px;
+border: none;
+font-size: 0.9rem;
+outline: none;
+transition: box-shadow 0.3s ease;
+}
+.search-container input[type="search"]:focus {
+box-shadow: 0 0 8px #cc0000;
+}
+.search-container svg {
+position: absolute;
+right: 10px;
+top: 50%;
+transform: translateY(-50%);
+fill: #cc0000;
+width: 18px;
+height: 18px;
+pointer-events: none;
+}
+
+/* Container geral */
+.container {
+max-width: 1200px;
+margin: 90px auto 60px;
+padding: 0 25px;
+display: flex;
+gap: 40px;
+user-select: text;
+}
+
+/* Área da notícia */
+main.article-container {
+flex: 3.5;
+background: white;
+border-radius: 10px;
+box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+padding: 30px 40px 40px;
+display: flex;
+flex-direction: column;
+gap: 25px;
+}
+main.article-container h1 {
+font-size: 2.7rem;
+font-weight: 900;
+line-height: 1.1;
+color: #cc0000;
+letter-spacing: 1.5px;
+margin-bottom: 8px;
+user-select: text;
+}
+main.article-container .meta {
+font-size: 0.9rem;
+font-weight: 600;
+color: #666;
+margin-bottom: 15px;
+letter-spacing: 0.1em;
+}
+main.article-container .author {
+font-style: italic;
+font-weight: 600;
+font-size: 1rem;
+color: #444;
+margin-bottom: 30px;
+user-select: text;
+}
+main.article-container .featured-image {
+width: 100%;
+max-height: 400px;
+object-fit: cover;
+border-radius: 10px;
+box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+user-select: none;
+pointer-events: none;
+}
+main.article-container p {
+font-size: 1.13rem;
+margin-bottom: 24px;
+line-height: 1.7;
+color: #222;
+user-select: text;
+}
+main.article-container h3 {
+font-size: 1.5rem;
+margin-top: 45px;
+margin-bottom: 18px;
+color: #cc0000;
+font-weight: 900;
+border-left: 6px solid #cc0000;
+padding-left: 14px;
+user-select: text;
+}
+main.article-container hr {
+border: none;
+border-top: 2px solid #eee;
+margin: 50px 0;
+user-select: none;
+}
+main.article-container em {
+font-style: italic;
+color: #555;
+font-size: 1rem;
+user-select: text;
+}
+
+/* Barra lateral */
+aside.sidebar {
+flex: 1.5;
+background: white;
+padding: 30px 25px 40px 25px;
+border-radius: 10px;
+box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+display: flex;
+flex-direction: column;
+gap: 35px;
+user-select: text;
+}
+aside.sidebar h2 {
+font-size: 1.5rem;
+font-weight: 900;
+border-left: 6px solid #cc0000;
+padding-left: 12px;
+margin-bottom: 25px;
+color: #cc0000;
+user-select: text;
+}
+aside.sidebar ul {
+list-style: none;
+padding-left: 0;
+margin: 0;
+display: flex;
+flex-direction: column;
+gap: 18px;
+}
+aside.sidebar ul li a {
+font-size: 1.05rem;
+font-weight: 600;
+color: #222;
+transition: color 0.25s ease;
+user-select: text;
+}
+aside.sidebar ul li a:hover, aside.sidebar ul li a:focus {
+color: #cc0000;
+outline: none;
+text-decoration: underline;
+}
+aside.sidebar .tweet {
+background-color: #e8f5fd;
+border-left: 6px solid #1da1f2;
+color: #555;
+font-style: italic;
+font-size: 1rem;
+padding: 20px 25px;
+border-radius: 8px;
+box-shadow: inset 0 0 10px rgba(29,161,242,0.15);
+line-height: 1.5;
+user-select: text;
+position: relative;
+}
+aside.sidebar .tweet::before {
+content: "🐦";
+position: absolute;
+top: 18px;
+left: 15px;
+font-size: 1.8rem;
+opacity: 0.5;
+user-select: none;
+}
+
+/* Rodapé */
+footer.site-footer {
+text-align: center;
+padding: 30px 20px;
+background-color: #222;
+color: #ccc;
+font-size: 0.9rem;
+user-select: none;
+}
+footer.site-footer a {
+color: #cc0000;
+text-decoration: none;
+}
+footer.site-footer a:hover {
+text-decoration: underline;
+}
+
+/* Responsividade */
+@media (max-width: 1000px) {
+.container {
+flex-direction: column;
+margin: 90px 20px 40px;
+gap: 30px;
+}
+main.article-container, aside.sidebar {
+width: 100%;
+flex: none;
+padding: 25px 20px 35px;
+}
+aside.sidebar {
+order: 2;
+}
+}
+@media (max-width: 480px) {
+header {
+flex-wrap: wrap;
+height: auto;
+padding: 15px 20px;
+justify-content: center;
+gap: 12px;
+}
+header .logo {
+margin: 0;
+font-size: 1.8rem;
+}
+nav {
+gap: 15px;
+justify-content: center;
+width: 100%;
+flex-wrap: wrap;
+}
+nav a {
+font-size: 0.85rem;
+}
+.search-container {
+width: 100%;
+max-width: 300px;
+margin-top: 5px;
+}
+main.article-container h1 {
+font-size: 1.9rem;
+}
+main.article-container h3 {
+font-size: 1.25rem;
+}
+aside.sidebar h2 {
+font-size: 1.3rem;
+}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo" aria-label="Logo CNN">CNN</div>
+<nav role="navigation" aria-label="Menu principal">
+<a href="#" tabindex="0">Home</a>
+<a href="#" tabindex="0">Mundo</a>
+<a href="#" tabindex="0">Economia</a>
+<a href="#" tabindex="0">Política</a>
+<a href="#" tabindex="0">Tecnologia</a>
+<a href="#" tabindex="0">Saúde</a>
+</nav>
+<div class="search-container" role="search">
+<input type="search" placeholder="Buscar notícias..." aria-label="Buscar notícias" />
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+<path d="M21.71 20.29l-3.388-3.388A8.958 8.958 0 0019 11a9 9 0 10-9 9 8.958 8.958 0 005.903-2.678l3.388 3.388a1 1 0 001.42-1.42zM11 18a7 7 0 110-14 7 7 0 010 14z"/>
+</svg>
+</div>
+</header>
+
+<div class="container" role="main">
+<main class="article-container" tabindex="0">
+<h1>PRISÃO INTERNACIONAL: AUTORIDADES PRENDEM CHEFIAS DA MÁFIA ITALIANA EM OPERAÇÃO HISTÓRICA DA INTERPOL</h1>
+<div class="meta" aria-label="Data e local da notícia">04 de agosto de 2025 | MADRI, ESPANHA</div>
+<div class="author" aria-label="Autor da notícia">Por Mariana Silveira, correspondente internacional da CNN em Madri</div>
+
+<img class="featured-image" src="https://images.unsplash.com/photo-1607237138218-5d15c302d0aa?auto=format&fit=crop&w=1200&q=80" alt="Policial de operação tática em ação" loading="lazy" />
+
+<p>Em uma megaoperação coordenada pela Interpol e pelas polícias da Espanha, Itália e Suíça, foram presos nesta madrugada os principais líderes da organização criminosa internacional conhecida como Congrega di Sangue, considerada uma das máfias mais influentes da Europa nas últimas duas décadas.</p>
+
+<p>Entre os detidos estão Donatella Vittali, Vitor Vittali, Miguel Vittali, Thomas Vittali e Matteo Vittali, nomes apontados como líderes da facção italiana. Além deles, foram também presos membros da família Ferraz, grupo político brasileiro com forte influência nos bastidores do governo espanhol, investigado por favorecer o tráfico e a lavagem de dinheiro da organização.</p>
+
+<img class="featured-image" src="https://cdn.pixabay.com/photo/2016/11/23/14/45/prison-1851073_1280.jpg" alt="Prisão em penitenciária de segurança máxima" loading="lazy" />
+
+<p>Segundo as autoridades, os crimes cometidos pelo grupo envolvem corridas clandestinas internacionais, tráfico de drogas e armas, lavagem de dinheiro, corrupção política, extorsão, manipulação de licitações e assassinatos por encomenda. Estima-se que a Congrega di Sangue tenha movimentado bilhões de euros em atividades ilícitas nos últimos dez anos.</p>
+
+<h3>PRISÃO DOMICILIAR DE SEGURANÇA MÁXIMA</h3>
+
+<p>Dada a periculosidade dos envolvidos, e por recomendação da Interpol, os chefes da organização foram levados para uma instalação de confinamento altamente vigiada e isolada no interior da Galícia, onde cumprirão prisão preventiva em regime de isolamento parcial. O governo justificou a decisão alegando risco elevado de rebelião em presídios comuns, além de ameaças reais de resgates armados ou atentados externos.</p>
+
+<p>A família Ferraz, por sua vez, foi transferida para um presídio especial voltado a políticos e autoridades investigadas por crimes de colarinho branco, em função de suas conexões com figuras do alto escalão da política espanhola.</p>
+
+<img class="featured-image" src="https://images.unsplash.com/photo-1528479027974-7df2ce0d1d3d?auto=format&fit=crop&w=1200&q=80" alt="Mulher empresarial preocupada" loading="lazy" />
+
+<h3>SERENA ALVES LANCASTER ESTÁ FORAGIDA</h3>
+
+<p>A empresária Serena Alves Lancaster, de nacionalidade brasileira, também é alvo da operação. Ela é apontada como ex-noiva de Miguel Vittali e, até recentemente, ocupava o cargo de CEO da empresa Syndicate Vittali Trading, braço legal do conglomerado Vittali e possível fachada para operações de lavagem de dinheiro.</p>
+
+<p>Apesar das buscas intensivas, Serena não foi localizada. Fontes do Ministério do Interior espanhol confirmaram que a brasileira está oficialmente foragida, e que seu nome já foi incluído na lista vermelha da Interpol. Ela é considerada “peça-chave” para a conclusão das investigações, tanto por sua posição dentro da estrutura quanto por sua relação pessoal com os líderes da máfia.</p>
+
+<p>“Serena Alves Lancaster era a ponte corporativa entre o mundo legal e o ilegal da Congrega di Sangue”, afirmou o procurador chefe da Espanha, em entrevista coletiva. “Sabemos que ela está viva e escondida, e os esforços para capturá-la não cessarão.”</p>
+
+<img class="featured-image" src="https://cdn.pixabay.com/photo/2016/05/17/20/45/dog-1391582_1280.jpg" alt="Cão de guarda policial" loading="lazy" />
+
+<h3>CÃO VIOLENTO SOB CUSTÓDIA</h3>
+
+<p>Durante a operação, um incidente chamou a atenção: o cão de guarda da residência Vittali, identificado como Arghus, atacou e matou um dos oficiais durante a entrada da equipe tática. O animal foi contido e, após avaliação comportamental, determinado como perigoso para convivência com humanos, exceto por Miguel Vittali, com quem apresenta comportamento dócil.</p>
+
+<p>Por recomendação da segurança federal, o cão permanecerá sob custódia exclusiva de Miguel enquanto durar a prisão preventiva medida que gerou polêmica nas redes sociais, mas que, segundo as autoridades, é uma forma de evitar novos ataques.</p>
+
+<hr />
+
+<p><em>Essa matéria existe somente para ampliar a compreensão dos leitores de <strong>"A face por trás do jogo"</strong></em></p>
+</main>
+
+<aside class="sidebar" aria-label="Barra lateral com destaques e notícias relacionadas">
+<section>
+<h2>Destaques</h2>
+<ul>
+<li><a href="#" tabindex="0">Megaoperação prende líderes da máfia na Europa</a></li>
+<li><a href="#" tabindex="0">Lista vermelha da Interpol inclui nova foragida</a></li>
+<li><a href="#" tabindex="0">Análise: impacto da prisão no mercado europeu</a></li>
+<li><a href="#" tabindex="0">Investigação aponta corrupção política no caso</a></li>
+<li><a href="#" tabindex="0">Histórico da Congrega di Sangue e suas operações</a></li>
+</ul>
+</section>
+
+<section>
